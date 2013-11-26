@@ -1,4 +1,4 @@
-The UConn banner is fairly easy to port to other templating systems and platforms through [PHP Liquid](https://github.com/harrydeluxe/php-liquid). We have a Drupal version in the works, but you can just as easily use this method to create a banner plug-in/theme for just about any other PHP-based CMS.
+The UConn banner is fairly easy to port to other templating systems and platforms through [PHP Liquid](https://github.com/harrydeluxe/php-liquid). We have a [Drupal version](https://github.com/uconn/uconn_banner_drupal) ~~in the works~~, but you can just as easily use this method to create a banner plug-in/theme for just about any other PHP-based CMS.
 
 ## Steps
 
