@@ -21,7 +21,7 @@ $banner = new UConn\Banner\Banner();
 $banner->name = "Digital Media & Design";
 $banner->department = "School of Fine Arts";
 $banner->url = "http://dmd.uconn.edu/";
-$banner->show_header = true;
+$banner->header = true;
 $banner->search = "<form>html for search box</form>";
 
 // Output the banner
