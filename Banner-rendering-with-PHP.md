@@ -2,58 +2,35 @@ The UConn banner is fairly easy to port to other templating systems and platform
 
 ## Steps
 
-### 1. Clone php-liquid and uconn/banner into your project.
+### 1. Add `uconn/banner` to your composer dependencies
 ```
-git clone https://github.com/harrydeluxe/php-liquid.git
-git clone https://github.com/uconn/banner.git
-```
-
-### 2. Include php-liquid in your php file.
-```php
-<?php
-require 'php-liquid/Liquid.class.php';
+$ composer require uconn/banner
 ```
 
-### 3. Create an array with your overrides for [_config.yml](https://github.com/uconn/banner/blob/master/_config.yml)
+### 2. Add the Banner to your project
 ```php
 <?php
-$vars = array(
-    'site' => array(
-        'name' => 'Office of Awesome',
-        'department' => 'Department of Amazing',
-        'department_url' => 'http://awesome.uconn.edu/'
-    )
-);
-```
 
-### 5. Instantiate LiquidTemplate
-```php
-<?php
-$liquid = new LiquidTemplate();
-```
+// Load dependencies
+require 'vendor/autoload.php';
 
-### 6. Parse the template file
-```php
-<?php
-echo $liquid->parse(file_get_contents('banner/_includes/banner.html'))->render($vars);
+// Instantiate the Banner
+$banner = new UConn\Banner\Banner();
+
+// Configure the Banner output
+$banner->name = "Digital Media & Design";
+$banner->department = "School of Fine Arts";
+$banner->url = "http://dmd.uconn.edu/";
+$banner->show_header = true;
+$banner->search = "<form>html for search box</form>";
+
+// Output the banner
+echo $banner;
+
 ?>
 ```
 
-### 7. Putting it all together
-```php
-<?php
-require 'php-liquid/Liquid.class.php';
-
-$vars = array(
-    'site' => array(
-        'name' => 'Office of Awesome',
-        'department' => 'Department of Amazing',
-        'department_url' => 'http://awesome.uconn.edu/'
-    )
-);
-
-$liquid = new LiquidTemplate();
-
-echo $liquid->parse(file_get_contents('banner/_includes/banner.html'))->render($vars);
-?>
+### 3. Don't forget to output the Banner CSS
+```html
+<link rel="stylesheet" href="vendor/uconn/banner/_site/banner.css">
 ```
