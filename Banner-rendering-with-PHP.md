@@ -24,6 +24,9 @@ $banner->url = "http://dmd.uconn.edu/";
 $banner->header = true;
 $banner->search = "<form>html for search box</form>";
 
+// If you want the new alternative look
+$banner->alternative = true;
+
 // Output the banner
 echo $banner;
 
